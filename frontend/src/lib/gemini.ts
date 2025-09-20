@@ -1,0 +1,11 @@
+// src/lib/gemini.ts
+import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const genAI = new GoogleGenerativeAI(import.meta.env.VITE_GEMINI_API_KEY);
+
+export const model = genAI.getGenerativeModel({ model: "gemini-2.5-pro" });
+
+export const startGeminiChat = () =>
+    model.startChat({
+        history: [], // Gemini will maintain conversation history
+    });
